@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppCITILSqlite001.CategoriasPage"
+             Title="Categorias"
+             BackgroundColor="#F4F5FA">
+
+    <ContentPage.Resources>
+        <Style x:Key="Etiqueta" TargetType="Label">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="#555555"/>
+        </Style>
+        <Style x:Key="CajaTexto" TargetType="Border">
+            <Setter Property="Stroke" Value="#D0D3E0"/>
+            <Setter Property="StrokeThickness" Value="1"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 8"/>
+            <Setter Property="BackgroundColor" Value="White"/>
+            <Setter Property="Padding" Value="10,0"/>
+        </Style>
+        <Style x:Key="BotonAccion" TargetType="Button">
+            <Setter Property="CornerRadius" Value="8"/>
+            <Setter Property="HeightRequest" Value="45"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="TextColor" Value="White"/>
+        </Style>
+    </ContentPage.Resources>
+
+    <!-- Fila 0: encabezado | Fila 1: dos columnas (CRUD | Lista) -->
+    <Grid Padding="25" RowSpacing="16" ColumnSpacing="20"
+          RowDefinitions="Auto,*"
+          ColumnDefinitions="*,*">
+
+        <!-- ===== ENCABEZADO (ocupa las 2 columnas) ===== -->
+        <VerticalStackLayout Grid.Row="0" Grid.ColumnSpan="2" Spacing="2">
+            <Label Text="CRUD de Categorias" FontSize="26" FontAttributes="Bold" TextColor="#512BD4"/>
+            <Label Text="Maestro: Categoria  |  Detalle: Productos" FontSize="14" TextColor="#777777"/>
+        </VerticalStackLayout>
+
+        <!-- ===== COLUMNA IZQUIERDA: CRUD ===== -->
+        <Border Grid.Row="1" Grid.Column="0"
+                BackgroundColor="White" Stroke="#E3E5EE"
+                StrokeShape="RoundRectangle 12" Padding="20"
+                VerticalOptions="Start">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="Datos de la categoria" FontSize="18" FontAttributes="Bold"/>
+
+                <Label Text="Id" Style="{StaticResource Etiqueta}"/>
+                <Border Style="{StaticResource CajaTexto}">
+                    <Entry x:Name="txtId" Placeholder="Ingrese el Id" Keyboard="Numeric"/>
+                </Border>
+
+                <Label Text="Nombre" Style="{StaticResource Etiqueta}"/>
+                <Border Style="{StaticResource CajaTexto}">
+                    <Entry x:Name="txtNombre" Placeholder="Ingrese el Nombre"/>
+                </Border>
+
+                <Label Text="Descripcion" Style="{StaticResource Etiqueta}"/>
+                <Border Style="{StaticResource CajaTexto}">
+                    <Entry x:Name="txtDescripcion" Placeholder="Ingrese la Descripcion"/>
+                </Border>
+
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto"
+                      ColumnSpacing="10" RowSpacing="10" Margin="0,10,0,0">
+                    <Button x:Name="cmdConsultar" Grid.Row="0" Grid.Column="0" Text="Consultar"
+                            Style="{StaticResource BotonAccion}" BackgroundColor="#512BD4" Clicked="cmdConsultar_Clicked"/>
+                    <Button x:Name="cmdInsertar" Grid.Row="0" Grid.Column="1" Text="Insertar"
+                            Style="{StaticResource BotonAccion}" BackgroundColor="#2E9E5B" Clicked="cmdInsertar_Clicked"/>
+                    <Button x:Name="cmdActualizar" Grid.Row="1" Grid.Column="0" Text="Actualizar"
+                            Style="{StaticResource BotonAccion}" BackgroundColor="#E08E0B" Clicked="cmdActualizar_Clicked"/>
+                    <Button x:Name="cmdEliminar" Grid.Row="1" Grid.Column="1" Text="Eliminar"
+                            Style="{StaticResource BotonAccion}" BackgroundColor="#D64545" Clicked="cmdEliminar_Clicked"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- ===== COLUMNA DERECHA: LISTA DE PRODUCTOS ===== -->
+        <Border Grid.Row="1" Grid.Column="1"
+                BackgroundColor="White" Stroke="#E3E5EE"
+                StrokeShape="RoundRectangle 12" Padding="20">
+            <Grid RowDefinitions="Auto,*" RowSpacing="12">
+
+                <Grid Grid.Row="0" ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0" Text="Productos de la categoria"
+                           FontSize="18" FontAttributes="Bold" VerticalOptions="Center"/>
+                    <Button x:Name="cmdNuevoProducto" Grid.Column="1" Text="+ Nuevo Producto"
+                            CornerRadius="8" HeightRequest="40" BackgroundColor="White" TextColor="#512BD4"
+                            BorderColor="#512BD4" BorderWidth="2" FontAttributes="Bold"
+                            Clicked="cmdNuevoProducto_Clicked"/>
+                </Grid>
+
+                <CollectionView Grid.Row="1" x:Name="lstProductos"
+                                SelectionMode="Single"
+                                SelectionChanged="lstProductos_SelectionChanged">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border BackgroundColor="#F8F8FC" Stroke="#E3E5EE"
+                                    StrokeShape="RoundRectangle 10" Padding="15,10" Margin="0,0,0,8">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="{Binding Id}" FontSize="13" FontAttributes="Bold" TextColor="#512BD4"/>
+                                    <Label Text="{Binding Nombre}" FontSize="16" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Precio, StringFormat='$ {0:F2}'}" FontSize="14" TextColor="#2E9E5B"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>
